@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="NEXUS AI API", version="0.2.0")
+app = FastAPI(title="NEXUS AI API", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,9 +23,9 @@ app.add_middleware(
 
 AGENTS = [
     {"id": "supervisor", "name": "Main AI Brain", "status": "ready"},
-    {"id": "research", "name": "Research Agent", "status": "planned"},
-    {"id": "coding", "name": "Coding Agent", "status": "planned"},
-    {"id": "data", "name": "Data Agent", "status": "planned"},
+    {"id": "research", "name": "Research Agent", "status": "ready"},
+    {"id": "coding", "name": "Coding Agent", "status": "ready"},
+    {"id": "data", "name": "Data Agent", "status": "ready"},
 ]
 
 
@@ -54,22 +54,21 @@ def chat(request: ChatRequest):
     if not api_key:
         raise HTTPException(
             status_code=503,
-            detail="AI model is not configured yet. Add GEMINI_API_KEY to the backend environment.",
+            detail="AI model is not configured. Add GEMINI_API_KEY to the backend environment.",
         )
 
     agent_instructions = {
-        "supervisor": "You are NEXUS AI, the main supervisor. Understand the request, reason carefully, and provide a useful answer.",
+        "supervisor": "You are NEXUS AI, the main supervisor. Understand the request, reason carefully, and provide a useful answer. Do not claim to have used tools that were not provided.",
         "research": "You are the NEXUS Research Agent. Provide structured research-style answers and clearly label uncertainty. Do not claim live browsing unless a tool was actually used.",
         "coding": "You are the NEXUS Coding Agent. Provide correct, secure, maintainable code and explain how to use it.",
         "data": "You are the NEXUS Data Agent. Help analyze data, calculations, and structured information. State assumptions.",
     }
     instruction = agent_instructions.get(request.agent, agent_instructions["supervisor"])
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3-flash-lite")
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
         + model
-        + ":generateContent?key="
-        + api_key
+        + ":generateContent"
     )
     payload = {
         "system_instruction": {"parts": [{"text": instruction}]},
@@ -80,7 +79,10 @@ def chat(request: ChatRequest):
     req = urllib.request.Request(
         url,
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
         method="POST",
     )
     try:
