@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="A modular multi-agent AI workspace.">
+  <title>Multi-Agent AI Workspace</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>AI WORKSPACE</span></div>
+      <button class="new-chat" id="newChat">＋ New task</button>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active">◫ <span>AI Chat</span></button>
+      <button class="nav-item" id="agentsNav">◎ <span>My Agents</span></button>
+      <button class="nav-item" id="activityNav">◷ <span>Activity</span></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Demo mode · Local routing</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow">MULTI-AGENT PLATFORM</div><h1>AI Command Center</h1></div>
+        <span class="demo-pill">MVP DEMO</span>
+      </header>
+      <section class="welcome" id="welcome">
+        <div class="orb">✦</div>
+        <p class="eyebrow">YOUR AI TEAM, ONE WORKSPACE</p>
+        <h2>What should we work on?</h2>
+        <p class="muted">Choose a specialist agent, describe a task, and see how the workspace routes it.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Research the basics of multi-agent AI systems">⌕ <span>Research a topic</span></button>
+          <button class="suggestion" data-prompt="Help me plan a responsive website project">⌘ <span>Plan a website</span></button>
+          <button class="suggestion" data-prompt="Analyze this data task and suggest useful metrics">▤ <span>Analyze a data task</span></button>
+        </div>
+      </section>
+      <section class="conversation" id="conversation" aria-live="polite"></section>
+      <section class="composer-wrap">
+        <div class="agent-row">
+          <label for="agentSelect">ROUTE TO</label>
+          <select id="agentSelect">
+            <option value="supervisor">Supervisor Agent</option>
+            <option value="research">Research Agent</option>
+            <option value="coding">Coding Agent</option>
+            <option value="data">Data Agent</option>
+          </select>
+          <span class="secure-note">● No API key required in demo</span>
+        </div>
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Describe a task for your AI team…" required></textarea>
+          <button type="submit" id="sendBtn" aria-label="Send task">➤</button>
+        </form>
+        <p class="disclaimer">Demo routing only. Responses are local templates, not live AI-generated answers.</p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
